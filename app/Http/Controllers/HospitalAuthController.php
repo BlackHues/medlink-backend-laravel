@@ -21,20 +21,31 @@ class HospitalAuthController extends Controller
             'password' => 'required|string|min:6',
             'phone_number' => 'nullable|string|max:20',
             'address' => 'nullable|string',
-            'logo_path' => 'nullable|image|mimes:jpeg,png,jpg|max:4096',
+            'logo_path' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
             'latitude' => 'nullable|numeric',
             'longitude' => 'nullable|numeric',
+        ], [
+            'logo_path.max' => 'Logo must not be larger than 5MB. Please compress your image and try again.',
+            'logo_path.image' => 'Logo must be an image file (jpeg, png, jpg, or webp).',
         ]);
 
         $data = $validated;
         $data['password'] = Hash::make($validated['password']);
+        $data['verification_status'] = 'pending'; // Set to pending by default
+
+        // Create hospital first to get ID for folder structure
+        $hospital = Hospital::create($data);
+        $hospitalId = $hospital->id;
+        $timestamp = now()->format('Ymd_His');
 
         // Handle logo upload
         if ($request->hasFile('logo_path')) {
-            $data['logo_path'] = $request->file('logo_path')->store('uploads/hospitals', 'public');
+            $file = $request->file('logo_path');
+            $extension = $file->getClientOriginalExtension();
+            $filename = "logo_{$hospitalId}_{$timestamp}." . $extension;
+            $data['logo_path'] = $file->storeAs("uploads/hospitals/{$hospitalId}/logo", $filename, 'public');
+            $hospital->update(['logo_path' => $data['logo_path']]);
         }
-
-        $hospital = Hospital::create($data);
         $token = $hospital->createToken('hospital-token')->plainTextToken;
 
         return response()->json([

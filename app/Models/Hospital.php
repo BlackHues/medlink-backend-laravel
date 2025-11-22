@@ -23,6 +23,10 @@ class Hospital extends Authenticatable
         'license_status',
         'license_verified_at',
         'license_document',
+        'verification_status',
+        'verification_notes',
+        'verified_at',
+        'verified_by',
     ];
 
     protected $hidden = [
@@ -66,6 +70,72 @@ class Hospital extends Authenticatable
     public function ratings()
     {
         return $this->hasMany(Rating::class, 'hospital_id');
+    }
+
+    /**
+     * Get all attendance records for this hospital
+     */
+    public function attendance()
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    /**
+     * Get all disputes involving this hospital
+     */
+    public function disputes()
+    {
+        return $this->hasMany(Dispute::class);
+    }
+
+    /**
+     * Get the admin who verified this hospital
+     */
+    public function verifiedBy()
+    {
+        return $this->belongsTo(Admin::class, 'verified_by');
+    }
+
+    /**
+     * Get notifications for this hospital
+     */
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class, 'user_id')
+            ->where('user_type', 'hospital')
+            ->orderBy('created_at', 'desc');
+    }
+
+    /**
+     * Get unread notifications count
+     */
+    public function unreadNotificationsCount()
+    {
+        return $this->notifications()->where('is_read', false)->count();
+    }
+
+    /**
+     * Check if hospital is verified (approved)
+     */
+    public function isVerified(): bool
+    {
+        return $this->verification_status === 'approved';
+    }
+
+    /**
+     * Check if hospital verification is pending
+     */
+    public function isPendingVerification(): bool
+    {
+        return $this->verification_status === 'pending';
+    }
+
+    /**
+     * Check if hospital verification is rejected
+     */
+    public function isRejected(): bool
+    {
+        return $this->verification_status === 'rejected';
     }
 }
 

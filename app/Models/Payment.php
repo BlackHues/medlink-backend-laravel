@@ -11,6 +11,9 @@ class Payment extends Model
         'hospital_id',
         'doctor_id',
         'amount',
+        'commission_percentage',
+        'commission_amount',
+        'doctor_amount',
         'status',
         'payment_method',
         'transaction_id',
@@ -23,6 +26,9 @@ class Payment extends Model
 
     protected $casts = [
         'amount' => 'decimal:2',
+        'commission_percentage' => 'decimal:2',
+        'commission_amount' => 'decimal:2',
+        'doctor_amount' => 'decimal:2',
         'escrow_date' => 'datetime',
         'release_date' => 'datetime',
         'refund_date' => 'datetime',
@@ -52,7 +58,24 @@ class Payment extends Model
     {
         return $this->belongsTo(Doctor::class);
     }
+
+    /**
+     * Get disputes related to this payment
+     */
+    public function disputes()
+    {
+        return $this->hasMany(Dispute::class);
+    }
+
+    /**
+     * Get wallet transactions for this payment
+     */
+    public function walletTransactions()
+    {
+        return $this->hasMany(WalletTransaction::class);
+    }
 }
+
 
 
 

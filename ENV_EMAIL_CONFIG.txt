@@ -1,0 +1,42 @@
+# ============================================
+# ZOHO MAIL CONFIGURATION FOR .env FILE
+# ============================================
+# Copy and paste the following into your .env file
+# Replace the placeholder values with your actual Zoho credentials
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.zoho.com
+MAIL_PORT=587
+MAIL_USERNAME=your-email@yourdomain.com
+MAIL_PASSWORD=your-zoho-app-password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=your-email@yourdomain.com
+MAIL_FROM_NAME="Alverstone MedLink"
+
+# ============================================
+# INSTRUCTIONS:
+# ============================================
+# 1. Replace "your-email@yourdomain.com" with your actual Zoho email address
+#    Example: noreply@alverstonemedlink.com
+#
+# 2. Replace "your-zoho-app-password" with the App Password you generated from Zoho
+#    (Not your regular password - must be an App Password from Zoho security settings)
+#
+# 3. MAIL_FROM_ADDRESS should match MAIL_USERNAME
+#
+# 4. After updating, run these commands:
+#    php artisan config:clear
+#    php artisan cache:clear
+#
+# ============================================
+# EXAMPLE (DO NOT USE - REPLACE WITH YOUR VALUES):
+# ============================================
+# MAIL_MAILER=smtp
+# MAIL_HOST=smtp.zoho.com
+# MAIL_PORT=587
+# MAIL_USERNAME=noreply@alverstonemedlink.com
+# MAIL_PASSWORD=abcd1234efgh5678
+# MAIL_ENCRYPTION=tls
+# MAIL_FROM_ADDRESS=noreply@alverstonemedlink.com
+# MAIL_FROM_NAME="Alverstone MedLink"
+

@@ -19,6 +19,14 @@ class JobSession extends Model
         'notes',
         'hospital_confirmed',
         'doctor_confirmed',
+        'approved_at',
+        'check_in_time',
+        'check_in_latitude',
+        'check_in_longitude',
+        'check_in_verified',
+        'current_latitude',
+        'current_longitude',
+        'location_updated_at',
     ];
 
     protected $casts = [
@@ -28,6 +36,14 @@ class JobSession extends Model
         'payment_amount' => 'decimal:2',
         'hospital_confirmed' => 'boolean',
         'doctor_confirmed' => 'boolean',
+        'approved_at' => 'datetime',
+        'check_in_time' => 'datetime',
+        'check_in_latitude' => 'decimal:8',
+        'check_in_longitude' => 'decimal:8',
+        'check_in_verified' => 'boolean',
+        'current_latitude' => 'decimal:8',
+        'current_longitude' => 'decimal:8',
+        'location_updated_at' => 'datetime',
     ];
 
     /**
@@ -69,7 +85,24 @@ class JobSession extends Model
     {
         return $this->hasMany(Rating::class);
     }
+
+    /**
+     * Get attendance record for this session
+     */
+    public function attendance()
+    {
+        return $this->hasOne(Attendance::class);
+    }
+
+    /**
+     * Get disputes for this session
+     */
+    public function disputes()
+    {
+        return $this->hasMany(Dispute::class);
+    }
 }
+
 
 
 

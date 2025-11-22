@@ -8,9 +8,14 @@ class JobRequirement extends Model
 {
     protected $fillable = [
         'hospital_id',
-        'department',
+        'department', // Keep for backward compatibility
+        'department_id', // New: Department reference
         'work_type',
         'required_sessions',
+        'work_required_date',
+        'start_time',
+        'end_time',
+        'duration_hours',
         'description',
         'location_name',
         'latitude',
@@ -23,6 +28,10 @@ class JobRequirement extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
+        'work_required_date' => 'date',
+        'start_time' => 'string', // Store as time string (HH:MM)
+        'end_time' => 'string', // Store as time string (HH:MM)
+        'duration_hours' => 'decimal:2', // Allow decimals
         'latitude' => 'decimal:8',
         'longitude' => 'decimal:8',
         'salary_range_min' => 'decimal:2',
@@ -51,6 +60,14 @@ class JobRequirement extends Model
     public function sessions()
     {
         return $this->hasMany(JobSession::class);
+    }
+
+    /**
+     * Get the department for this job requirement
+     */
+    public function departmentRelation()
+    {
+        return $this->belongsTo(Department::class, 'department_id');
     }
 }
 

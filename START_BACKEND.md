@@ -1,90 +1,108 @@
-# Starting Backend Server for Mobile Testing
+# How to Start Laravel Backend
 
-## Important: Use --host=0.0.0.0
+## Prerequisites
 
-When testing on mobile devices, you MUST start the Laravel server with `--host=0.0.0.0` to make it accessible from other devices on your network.
+1. **PHP 8.2+** (Required - Laravel 12 needs PHP 8.2+)
+2. **MySQL** (Running via XAMPP)
+3. **Database** `doctor_db` (Already created)
 
-## Steps:
+## Quick Start (3 Steps)
 
-### 1. Navigate to backend directory
-```bash
-cd doctor_backend
+### Step 1: Install PHP 8.2+ (If Not Already Installed)
+
+**Option A: Manual Download (Recommended)**
+1. Download PHP 8.2 from: https://windows.php.net/download/
+2. Choose: **PHP 8.2.x Thread Safe (TS) x64** ZIP
+3. Extract to: `C:\php82`
+4. Run configuration:
+   ```powershell
+   .\configure-php82.ps1
+   ```
+
+**Option B: Use Existing PHP 8.2+**
+If you already have PHP 8.2+ installed:
+```powershell
+.\use-php82.ps1
 ```
 
-### 2. Start Laravel server with network access
-```bash
+### Step 2: Setup Database & Run Migrations
+
+```powershell
+.\quick-setup.ps1
+```
+
+This will:
+- ✅ Detect PHP automatically
+- ✅ Check database connection
+- ✅ Run all migrations
+- ✅ Clear caches
+
+### Step 3: Start the Server
+
+**Option A: Using Helper Script (Recommended)**
+```powershell
+.\start-with-php8.ps1
+```
+
+**Option B: Manual Start**
+```powershell
 php artisan serve --host=0.0.0.0 --port=8000
 ```
 
-### 3. Verify server is running
-You should see:
-```
-INFO  Server running on [http://0.0.0.0:8000]
-```
+## Server URLs
 
-### 4. Test from your computer
-Open browser and go to: `http://localhost:8000/api/test`
-You should see: `{"message":"API routes working ✅"}`
-
-### 5. Test from your phone (same WiFi network)
-1. Find your computer's IP address (e.g., 192.168.1.100)
-2. Open browser on phone
-3. Go to: `http://192.168.1.100:8000/api/test`
-4. You should see: `{"message":"API routes working ✅"}`
-
-### 6. Update mobile app config
-1. Open `AlverstoneMedLink/app/config.ts`
-2. Replace `YOUR_IP_HERE` with your computer's IP (e.g., `192.168.1.100`)
-3. Restart Expo: `npx expo start --clear`
+After starting, the server will be accessible at:
+- **Local**: http://127.0.0.1:8000
+- **Network**: http://192.168.29.9:8000
+- **API Base**: http://192.168.29.9:8000/api
 
 ## Troubleshooting
 
-### "Connection Refused" on mobile
-- ✅ Make sure server is running with `--host=0.0.0.0`
-- ✅ Check firewall allows port 8000
-- ✅ Verify phone and computer are on same WiFi
-- ✅ Test in phone browser first
+### "PHP not found"
+- Run: `.\find-php.ps1` to locate PHP
+- Or install PHP 8.2+ (see Step 1)
 
-### CORS Errors
-- The API routes should work without CORS issues
-- If you get CORS errors, check `bootstrap/app.php` middleware configuration
+### "PHP version too old"
+- You need PHP 8.2+ (current: 8.0.30)
+- Install PHP 8.2+ (see Step 1)
 
-### Port Already in Use
-```bash
-# Kill process on port 8000
-# Windows:
-netstat -ano | findstr :8000
-taskkill /PID <PID> /F
+### "Database connection failed"
+- Ensure MySQL is running (XAMPP Control Panel)
+- Check `.env` file database credentials
+- Run: `.\create-database.ps1`
 
-# Mac/Linux:
-lsof -ti:8000 | xargs kill
+### "Port 8000 already in use"
+- Stop any other server using port 8000
+- Or use different port: `php artisan serve --port=9000`
+
+## All-in-One Command (After PHP 8.2+ is Installed)
+
+```powershell
+# 1. Use PHP 8.2
+.\use-php82.ps1
+
+# 2. Setup & Start
+.\quick-setup.ps1
+.\start-with-php8.ps1
 ```
 
-## Quick Start Script
+## Helper Scripts Available
 
-Create a file `start-server.bat` (Windows) or `start-server.sh` (Mac/Linux):
+| Script | Purpose |
+|--------|---------|
+| `find-php.ps1` | Find PHP installations |
+| `use-php82.ps1` | Use PHP 8.2+ if installed |
+| `configure-php82.ps1` | Configure PHP 8.2 after extraction |
+| `create-database.ps1` | Create database |
+| `quick-setup.ps1` | Full setup (migrations, etc.) |
+| `start-with-php8.ps1` | Start server with version check |
+| `start-server.ps1` | Simple server start |
 
-**Windows (start-server.bat):**
-```batch
-@echo off
-cd doctor_backend
-php artisan serve --host=0.0.0.0 --port=8000
-```
+## Notes
 
-**Mac/Linux (start-server.sh):**
-```bash
-#!/bin/bash
-cd doctor_backend
-php artisan serve --host=0.0.0.0 --port=8000
-```
+- **PHP 8.0.30 is too old** - You MUST upgrade to PHP 8.2+
+- Database `doctor_db` is already created ✅
+- All scripts auto-detect PHP from common locations
+- Server must run on `0.0.0.0` (not `127.0.0.1`) for mobile access
 
-Then run:
-```bash
-# Windows
-start-server.bat
-
-# Mac/Linux
-chmod +x start-server.sh
-./start-server.sh
-```
 

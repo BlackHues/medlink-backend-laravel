@@ -18,3 +18,4 @@ if ($originExists) {
 Write-Host "`nCurrent git remotes:" -ForegroundColor Cyan
 git remote -v
 
+

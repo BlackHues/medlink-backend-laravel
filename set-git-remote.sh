@@ -18,3 +18,4 @@ echo ""
 echo "Current git remotes:"
 git remote -v
 
+
